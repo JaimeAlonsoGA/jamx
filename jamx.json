@@ -1,0 +1,181 @@
+{
+  "$schema": "./jamx.schema.json",
+  "site": {
+    "name": "Jamx",
+    "url": "https://jamx.web.app",
+    "description": "Apps, music and professional links of Jaime Alonso García-Amorena.",
+    "goatcounter": ""
+  },
+  "person": {
+    "name": "Jaime Alonso García-Amorena",
+    "alternateName": "Jaime Alonso",
+    "url": "https://jaimealonso.dev/"
+  },
+  "platforms": [
+    { "id": "tidal", "label": "TIDAL", "icon": "tidal" },
+    { "id": "spotify", "label": "Spotify", "icon": "spotify" },
+    { "id": "apple", "label": "Apple Music", "icon": "apple-music" },
+    { "id": "youtube", "label": "YouTube Music", "icon": "youtube-music" },
+    { "id": "amazon", "label": "Amazon Music", "icon": "amazon-music" },
+    { "id": "deezer", "label": "Deezer", "icon": "deezer" }
+  ],
+  "packs": [
+    {
+      "id": "apps",
+      "title": "Apps",
+      "links": [
+        {
+          "id": "sona",
+          "label": "AI sound & music creator",
+          "icon": "sona",
+          "url": "https://sona.audio/",
+          "shortcut": true
+        },
+        {
+          "id": "mune",
+          "label": "AI video editor",
+          "icon": "mune",
+          "url": "https://sona.audio/mune",
+          "shortcut": true
+        },
+        {
+          "id": "orda",
+          "label": "Audio samples organizer",
+          "icon": "orda",
+          "url": "https://sona.audio/orda",
+          "shortcut": true
+        },
+        {
+          "id": "magic-envelope",
+          "label": "Invitation creator for events",
+          "icon": "magic-envelope",
+          "url": "https://magic-envelope.com/",
+          "shortcut": true
+        },
+        {
+          "id": "coralion",
+          "label": "Study choral music",
+          "icon": "coralion",
+          "url": "https://coralion.studio/",
+          "shortcut": true
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "title": "Music",
+      "artists": [
+        {
+          "id": "jaime2000",
+          "label": "Pop & indie music releases",
+          "icon": "jaime2000",
+          "shortcut": true,
+          "name": "Jaime 2000",
+          "image": "cover-2000-jaimes.jpg",
+          "album": "2000 Jaimes",
+          "tracks": [
+            "Unlocking Infinite Powers",
+            "Free u fool",
+            "Expand ur limits",
+            "Me fui, os quiero",
+            "Green tea",
+            "Bioluminescent midnight swim",
+            "Marihuana Satisfaction",
+            "Super Massive Black Hole",
+            "Libra"
+          ],
+          "platforms": {
+            "tidal": "https://tidal.com/artist/87677903",
+            "spotify": "https://open.spotify.com/artist/0fILFburaL1mArozqNg4uZ",
+            "apple": "https://music.apple.com/us/artist/jaime-2000/6819618646",
+            "youtube": "https://music.youtube.com/channel/UClvbza29z5oUoCcMiXwvS7Q",
+            "amazon": "https://music.amazon.com/artists/B0HM4DXMKC",
+            "deezer": "https://www.deezer.com/artist/420530972"
+          }
+        },
+        {
+          "id": "spirithz",
+          "label": "Electronic music releases",
+          "icon": "spirithz",
+          "shortcut": true,
+          "name": "Spirithz",
+          "image": "spirithz.jpg",
+          "album": "Criaturas",
+          "tracks": [
+            "Spirithz of the depths",
+            "Apertura",
+            "Criaturas del bosque",
+            "Criaturas del mar"
+          ],
+          "platforms": {
+            "tidal": "https://tidal.com/artist/36347288",
+            "spotify": "https://open.spotify.com/artist/0VIwVTAsQcPt1nkAGj1CNO",
+            "apple": "https://music.apple.com/us/artist/spirithz/1661265663",
+            "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_m8qhlgv59f3U0yw3ltId75P9uwFvdUcps",
+            "amazon": "https://music.amazon.com/artists/B0BQYJ135N/spirithz",
+            "deezer": "https://www.deezer.com/artist/194659137"
+          }
+        },
+        {
+          "id": "quarteteuc",
+          "label": "Folk music releases",
+          "icon": "quarteteuc",
+          "name": "Quarteteuc",
+          "image": "cover-tavern.jpg",
+          "album": "Tavern Whispers",
+          "tracks": [
+            "Tribute To The Ferment",
+            "Once Upon A Time",
+            "Fradaginam Hashiban Kin",
+            "Oswald's Odyssey I",
+            "Oswald's Odyssey II",
+            "To Be A Goblin",
+            "Investing In Random",
+            "Interlude",
+            "Goblin Toccata In C"
+          ],
+          "platforms": {
+            "tidal": "https://tidal.com/artist/50502492",
+            "spotify": "https://open.spotify.com/artist/1eNSjkwrYEQik7qcmzYWc8",
+            "apple": "https://music.apple.com/us/artist/the-symphonic-quarteteuc/1768849532",
+            "deezer": "https://www.deezer.com/artist/282398201"
+          }
+        }
+      ]
+    },
+    {
+      "id": "me",
+      "title": "Professional",
+      "links": [
+        {
+          "id": "portfolio",
+          "label": "Portfolio",
+          "icon": "portfolio",
+          "url": "https://jaimealonso.dev/",
+          "shortcut": true
+        },
+        {
+          "id": "linkedin",
+          "label": "LinkedIn",
+          "icon": "linkedin",
+          "url": "https://www.linkedin.com/in/jaime360/",
+          "shortcut": true
+        },
+        {
+          "id": "github",
+          "label": "GitHub",
+          "icon": "github",
+          "url": "https://github.com/JaimeAlonsoGA",
+          "shortcut": true
+        },
+        {
+          "id": "email",
+          "label": "Email",
+          "icon": "gmail",
+          "url": "mailto:alonsog.jaime@gmail.com",
+          "shortcut": true
+        }
+      ]
+    }
+  ]
+}

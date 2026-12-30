@@ -1,43 +1,36 @@
-# Share hub
+# Jamx
 
-Minimal share packs for music and pro links.
+Jaime Alonso's share hub: apps, music and professional links. Live at https://jamx.web.app
 
-**Live:** https://jamx.web.app
+A static site without packages. `jamx.json` holds all the content; `npm run build` turns it into `dist/`.
 
-## Packs
+## Add something
 
-| Path | Content |
-|------|---------|
-| `/` | Hub |
-| `/music` | Artists → streaming (`?a=jaime2000` deep link) + **Share** (9:16 story card) |
-| `/me` | Pro links (portfolio, LinkedIn, GitHub, email) |
+Everything is an entry in `jamx.json`. Your editor explains each field with `jamx.schema.json`, and `npm test` says what is wrong.
 
-Stub packs (`/files`, `/photos`) are registered but hidden from the hub until they have items.
+- **App or link:** add it to the `links` of its pack, with a 128 px PNG in `public/img/icons/<icon>.png`. `"shortcut": true` shows it on the hub.
+- **Artist:** add it to the `artists` of the music pack, with a 128 px icon and a square JPG of about 1000 px in `public/img/`. The JPG is also its link preview.
+- **Pack:** add `{ "id", "title", "links" }` to `packs`. It becomes a section of the hub and a page at `/<id>`.
 
-## Icons & images
+Then run `npm run images` (it needs Chrome) to redraw the link previews. An `id` is a public address: do not change it once shared.
 
-Official brand PNGs live in `img/icons/`; artist covers in `img/`.
-
-If binaries are missing locally, either:
+## Work on it
 
 ```bash
-./scripts/fetch-assets.sh
+npm run dev    # the site in the Firebase emulator, with its real headers
+npm test       # content, links, previews and SEO
 ```
 
-or run the **Materialize assets** GitHub Action (`.github/workflows/materialize-assets.yml`), which pulls from https://jamx.web.app and commits them to `main`.
+## Publish
 
-## Deploy
+Merging to `main` tests and publishes the site (`.github/workflows/site.yml`); each pull request gets a preview address. Both need the secret `FIREBASE_SERVICE_ACCOUNT_JAIME360`, which `firebase init hosting:github` creates.
 
-```bash
-firebase deploy --only hosting --project jaime360
-```
+By hand: `firebase deploy --only hosting`
 
-Hosting site: `jamx` → https://jamx.web.app
+## What is measured
 
-## Share (music)
+Nothing until `site.goatcounter` in `jamx.json` has the code of a [GoatCounter](https://www.goatcounter.com) site. From then on, without cookies, storage or third-party scripts:
 
-Each artist’s streaming menu ends with **Share**:
-1. Builds a 1080×1920 Instagram-story PNG (cover + name + `jamx.web.app/music?a=<id>`).
-2. Uses the Web Share API when available (image + URL).
-3. Falls back to PNG download + copies the deep link.
-4. Right-click / Alt-click copies the link only.
+- page views: path, title, referrer and screen width
+- links opened, and links and images shared
+- browser errors: message, file and line; five for each page at most

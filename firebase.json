@@ -1,36 +1,27 @@
 {
   "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**",
-      "README.md",
-      "shots/**",
-      "**/*.log",
-      ".vercel/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ],
+    "site": "jamx",
+    "public": "dist",
+    "predeploy": "npm test && npm run build",
+    "cleanUrls": true,
+    "trailingSlash": false,
     "headers": [
       {
         "source": "**",
         "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
           {
-            "key": "X-Content-Type-Options",
-            "value": "nosniff"
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; connect-src 'self' https://*.goatcounter.com; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
           },
-          {
-            "key": "Referrer-Policy",
-            "value": "strict-origin-when-cross-origin"
-          }
+          { "key": "Cache-Control", "value": "no-cache" }
         ]
+      },
+      {
+        "source": "**/*.@(png|jpg|woff2)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
       }
-    ],
-    "site": "jamx"
+    ]
   }
 }
