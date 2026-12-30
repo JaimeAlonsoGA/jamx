@@ -1,0 +1,54 @@
+name: Site
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+  deploy:
+    needs: test
+    # Pull requests from forks and from Dependabot cannot read the secret.
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+    env:
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JAIME360 }}
+    steps:
+      - name: Explain the missing secret
+        if: env.FIREBASE_SERVICE_ACCOUNT == ''
+        run: |
+          echo "::${{ github.event_name == 'push' && 'error' || 'warning' }}::Not deployed: the secret FIREBASE_SERVICE_ACCOUNT_JAIME360 is missing. See README.md."
+          exit ${{ github.event_name == 'push' && 1 || 0 }}
+      - uses: actions/checkout@v7
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        with:
+          repoToken: ${{ github.token }}
+          firebaseServiceAccount: ${{ env.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: jaime360
+          channelId: ${{ github.event_name == 'push' && 'live' || format('pr-{0}', github.event.number) }}

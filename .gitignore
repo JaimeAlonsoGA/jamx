@@ -1,6 +1,5 @@
 .DS_Store
-.vercel
-node_modules
-*.log
 .firebase
-shots/
+*.log
+dist
+node_modules

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Jamx content",
+  "type": "object",
+  "required": ["site", "person", "platforms", "packs"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "site": {
+      "type": "object",
+      "required": ["name", "url", "description", "goatcounter"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https://[^/]+$", "description": "Origin, without a final slash." },
+        "description": { "$ref": "#/$defs/text" },
+        "goatcounter": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]*$",
+          "description": "GoatCounter site code (<code>.goatcounter.com). Empty: nothing is measured."
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "description": "Read by search engines only. The https links of the 'me' pack are added as profiles.",
+      "required": ["name", "alternateName", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "alternateName": { "$ref": "#/$defs/text" },
+        "url": { "$ref": "#/$defs/url" }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Music platforms, in the order they are shown.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "icon"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "label": { "$ref": "#/$defs/text" },
+          "icon": { "$ref": "#/$defs/icon" }
+        }
+      }
+    },
+    "packs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Sections of the hub. Each is also a page at /<id>.",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "description": "A pack has either 'links' or 'artists'.",
+        "properties": {
+          "id": { "$ref": "#/$defs/id" },
+          "title": { "$ref": "#/$defs/text" },
+          "links": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/link" } },
+          "artists": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/artist" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "Part of a public address: never change it once shared." },
+    "icon": { "type": "string", "pattern": "^[a-z0-9-]+$", "description": "A 128 px PNG: public/img/icons/<icon>.png" },
+    "url": { "type": "string", "pattern": "^(https://|mailto:)\\S+$" },
+    "shortcut": { "type": "boolean", "description": "Show it on the hub." },
+    "link": {
+      "type": "object",
+      "required": ["id", "label", "icon", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "icon": { "$ref": "#/$defs/icon" },
+        "url": { "$ref": "#/$defs/url" },
+        "shortcut": { "$ref": "#/$defs/shortcut" }
+      }
+    },
+    "artist": {
+      "type": "object",
+      "description": "Has its own page at /<id>.",
+      "required": ["id", "label", "icon", "name", "image", "album", "tracks", "platforms"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "$ref": "#/$defs/text" },
+        "icon": { "$ref": "#/$defs/icon" },
+        "shortcut": { "$ref": "#/$defs/shortcut" },
+        "name": { "$ref": "#/$defs/text" },
+        "image": { "type": "string", "pattern": "^[a-z0-9-]+\\.jpg$", "description": "A square JPG of about 1000 px in public/img. It is also the link preview." },
+        "album": { "$ref": "#/$defs/text" },
+        "tracks": { "type": "array", "minItems": 1, "description": "The first 12 fit in the tracklist image.", "items": { "$ref": "#/$defs/text" } },
+        "platforms": {
+          "type": "object",
+          "description": "Platform id to address.",
+          "additionalProperties": { "$ref": "#/$defs/url" }
+        }
+      }
+    }
+  }
+}
